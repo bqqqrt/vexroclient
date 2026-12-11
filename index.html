@@ -445,14 +445,14 @@
           </div>
           <p class="hero-copy">Nowoczesny launcher i client PvP dla Minecraft 1.21.4 z wbudowanym asystentem Vexro AI, własnymi pelerynkami 3D oraz maksymalną liczbą FPS.</p>
           <div class="hero-buttons">
-            <a class="button button-primary" href="https://github.com/Pan-EsZ/vexroclient1/releases/latest" target="_blank" rel="noopener noreferrer">
+            <a class="button button-primary" href="./VexroClient-Setup.exe" download="VexroClient-Setup.exe">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Pobierz VexroClient (Windows)
             </a>
-            <button class="button button-glass copy-discord" type="button" aria-label="Skopiuj nazwę serwera Discord strefa_bartu">
+            <a class="button button-glass" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8.5c2.6-1.3 5.4-1.3 8 0l1 7c-2.2 1.7-7.8 1.7-10 0l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13h.01M14.5 13h.01M8.5 9 6.8 7.5M15.5 9l1.7-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Dołącz na Discorda (strefa_bartu)
-            </button>
+              Dołącz na Discorda
+            </a>
           </div>
           <div class="stats" aria-label="Najważniejsze informacje">
             <span class="stat"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M6 6l8 8m0-8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>64-bit Java Auto</span>
@@ -543,6 +543,7 @@
             <span class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <h3>Pobierz instalator</h3>
             <p>Pobierz VexroClient-Setup.exe i uruchom go na Windows 10 lub Windows 11.</p>
+            <a class="button button-primary" href="./VexroClient-Setup.exe" download="VexroClient-Setup.exe">Pobierz instalator</a>
           </article>
           <article class="glass-card step-card reveal">
             <span class="step-number">02</span>
@@ -567,11 +568,11 @@
             <p>Dołącz do społeczności strefa_bartu i bądź na bieżąco z VexroClientem.</p>
           </div>
           <div class="community-actions">
-            <button class="button button-primary copy-discord" type="button">
+            <a class="button button-primary" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8.5c2.6-1.3 5.4-1.3 8 0l1 7c-2.2 1.7-7.8 1.7-10 0l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13h.01M14.5 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Kopiuj: strefa_bartu
-            </button>
-            <a class="button button-glass" href="https://github.com/Pan-EsZ/vexroclient1/releases/latest" target="_blank" rel="noopener noreferrer">Najnowsza wersja ↗</a>
+              Dołącz na Discorda
+            </a>
+            <a class="button button-glass" href="./VexroClient-Setup.exe" download="VexroClient-Setup.exe">Najnowsza wersja ↗</a>
           </div>
         </div>
       </div>
@@ -586,14 +587,11 @@
       </a>
     </div>
   </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     (() => {
       const root = document.documentElement;
       const themeButton = document.getElementById("themeToggle");
       const themeLabel = document.getElementById("themeLabel");
-      const toast = document.getElementById("toast");
-      let toastTimer;
       function setTheme(theme) {
         const selected = theme === "mint" ? "mint" : "blue";
         if (selected === "mint") root.dataset.theme = "mint";
@@ -615,22 +613,6 @@
       setTheme(savedTheme);
       themeButton.addEventListener("click", () => {
         setTheme(root.dataset.theme === "mint" ? "blue" : "mint");
-      });
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
-      }
-      document.querySelectorAll(".copy-discord").forEach((button) => {
-        button.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText("strefa_barta");
-            showToast("Skopiowano nazwę serwera: strefa_barta");
-          } catch (error) {
-            showToast("Wyszukaj na Discordzie: strefa_barta");
-          }
-        });
       });
       const revealItems = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
