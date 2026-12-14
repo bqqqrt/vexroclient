@@ -1,1106 +1,147 @@
+<!doctype html>
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e14">
-  <meta name="description" content="VexroClient — nowoczesny launcher i client PvP dla Minecraft 1.21.4.">
-  <title>VexroClient — Graj na własnych zasadach</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="BQQQRT — ekosystem aplikacji dla graczy, twórców i osób, które chcą robić więcej. Poznaj launcher Minecraft, BQQQRT Mobile i AI Studio.">
-  <title>BQQQRT — Technologia bez ograniczeń</title>
+  <meta name="description" content="BQQQRT — oficjalna strona twórcy aplikacji i projektów technologicznych. Poznaj BQQQRT Launcher, BQQQRT Mobile i AutoShorts Studio.">
+  <title>BQQQRT — Tworzę. Rozwijam. Innowacje.</title>
   <link rel="canonical" href="https://bqqqrt.github.io/vexroclient/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23873BFF'/%3E%3Cpath d='M16 15h13l8 31H25l-9-31Zm16 0h16l-8 31H29l3-31Z' fill='white'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0e14;
-      --surface: rgba(21, 25, 34, .78);
-      --surface-strong: rgba(25, 30, 41, .92);
-      --border: rgba(255, 255, 255, .08);
-      --text: #f5f7fb;
-      --muted: #9aa3b2;
-      --accent: #0a84ff;
-      --accent-rgb: 10, 132, 255;
-      --mint: #35a854;
-      --radius: 16px;
-      --shadow: 0 24px 80px rgba(0, 0, 0, .35);
-      --bg: #080808;
-      --bg-2: #101010;
-      --card: #17121f;
-      --accent: #873bff;
-      --accent-2: #a56bff;
-      --text: #fff;
-      --muted: #a0a0a0;
-      --border: #292331;
-      --radius: 22px;
-    }
-    :root[data-theme="mint"] {
-      --accent: #35a854;
-      --accent-rgb: 53, 168, 84;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-    html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      font-family: Manrope, Arial, sans-serif;
-      line-height: 1.65;
-    }
-    body::before {
-      position: fixed;
-      inset: -20%;
-      z-index: -2;
-      content: "";
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 18% 24%, rgba(var(--accent-rgb), .15), transparent 35%),
-        radial-gradient(ellipse at 82% 42%, rgba(84, 68, 173, .11), transparent 38%),
-        radial-gradient(ellipse at 54% 92%, rgba(var(--accent-rgb), .08), transparent 34%);
-      filter: blur(35px);
-      animation: glow-drift 18s ease-in-out infinite alternate;
-      transition: background 500ms ease;
-    }
-    body::after {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      content: "";
-      background:
-        radial-gradient(circle at 78% 12%, rgba(135,59,255,.10), transparent 23%),
-        radial-gradient(circle at 12% 48%, rgba(165,107,255,.055), transparent 19%);
-      pointer-events: none;
-      opacity: .14;
-      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, black, transparent 88%);
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
-    .topbar-wrap { position: fixed; top: 18px; z-index: 20; width: 100%; padding-inline: 20px; }
-    button, summary { font: inherit; }
-    .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
-    .topbar {
-      position: fixed;
-      z-index: 50;
-      top: 14px;
-      left: 50%;
-      width: min(1160px, calc(100% - 28px));
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(1000px, 100%);
-      min-height: 66px;
-      margin-inline: auto;
-      padding: 9px 12px 9px 18px;
-      padding: 9px 10px 9px 18px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(16, 19, 27, .78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 14px 45px rgba(0, 0, 0, .24);
-      background: rgba(16,16,16,.86);
-      backdrop-filter: blur(20px);
-      transform: translateX(-50%);
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 750; letter-spacing: -.035em; }
-    .brand-mark, .hero-mark {
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
-    .brand-mark {
-      display: grid;
-      flex: 0 0 auto;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      color: white;
-      background: linear-gradient(145deg, rgba(var(--accent-rgb), 1), rgba(var(--accent-rgb), .65));
-      box-shadow: 0 0 26px rgba(var(--accent-rgb), .34);
-      transition: background 400ms ease, box-shadow 400ms ease;
-      border-radius: 12px;
-      background: var(--accent);
-      box-shadow: 0 8px 28px rgba(135,59,255,.24);
-      font-size: 14px;
-      letter-spacing: -.12em;
-    }
-    .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
-    .brand-mark svg { width: 22px; height: 22px; }
-    .nav-links { display: flex; align-items: center; gap: 30px; color: #b6bdc9; font-size: 12px; font-weight: 550; }
-    .nav-links a { transition: color 180ms ease; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-actions { display: flex; align-items: center; gap: 9px; }
-    .theme-switch {
-    .nav-links { display: flex; align-items: center; gap: 25px; color: #bababa; font-size: 13px; font-weight: 650; }
-    .nav-links a, .footer-nav a { transition: color .2s ease; }
-    .nav-links a:hover, .footer-nav a:hover { color: var(--accent-2); }
-    .nav-download {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      justify-content: center;
-      padding: 0 18px;
-      border-radius: 999px;
-      color: #d7dce5;
-      background: rgba(255,255,255,.035);
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 600;
-      transition: border-color 200ms ease, background 200ms ease;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .theme-switch:hover { border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .09); }
-    .theme-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), .85); }
-    .menu-button { display: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #1d1d1d; color: #fff; cursor: pointer; }
-    .hero {
-      position: relative;
-      min-height: 820px;
-      display: grid;
-      min-height: 790px;
-      padding: 160px 0 80px;
-      align-items: center;
-      overflow: hidden;
-      padding: 150px 0 88px;
-    }
-    .hero-layout { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 48px; }
-    .eyebrow, .section-kicker {
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
-    .eyebrow, .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: #b7c0cf;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .03em;
-      color: var(--accent-2);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .eyebrow {
-      padding: 8px 13px;
-      border: 1px solid rgba(var(--accent-rgb), .23);
-      border-radius: 999px;
-      background: rgba(var(--accent-rgb), .08);
-    .eyebrow::before { width: 8px; height: 8px; content: ""; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 690px;
-      margin: 18px 0 22px;
-      font-size: clamp(55px, 7vw, 82px);
-      line-height: .94;
-      letter-spacing: -.075em;
-    }
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    .hero-brand { display: flex; align-items: center; gap: 16px; margin: 27px 0 17px; }
-    .hero-mark { width: 64px; height: 64px; border-radius: 21px; }
-    .hero-mark svg { width: 42px; height: 42px; }
-    h1 { margin: 0; font-size: clamp(38px, 5vw, 58px); line-height: 1.04; letter-spacing: -.065em; font-weight: 800; }
-    h1 span { color: var(--accent); transition: color 350ms ease; }
-    .hero-copy { max-width: 540px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
-    h1 span { color: var(--accent-2); }
-    .hero-copy { max-width: 590px; margin-bottom: 32px; color: #b5b5b5; font-size: 17px; }
-    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .button {
-      min-height: 52px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: 13px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
-    }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary {
-      color: white;
-      background: var(--accent);
-      box-shadow: 0 8px 28px rgba(var(--accent-rgb), .28);
-    }
-    .button-primary:hover { box-shadow: 0 12px 36px rgba(var(--accent-rgb), .42); }
-    .button-glass { color: var(--text); border-color: var(--border); background: rgba(255,255,255,.045); backdrop-filter: blur(12px); }
-    .button-glass:hover { border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .08); }
-    .button svg { width: 16px; height: 16px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
-    .stat {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 10px;
-      gap: 9px;
-      padding: 0 20px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: #b8c0ce;
-      background: rgba(255,255,255,.025);
-      font-size: 10px;
-      font-weight: 550;
-      border-radius: 14px;
-      background: #151515;
-      font-size: 14px;
-      font-weight: 800;
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .stat svg { width: 13px; height: 13px; color: var(--accent); }
-    .preview-area { position: relative; min-height: 410px; display: grid; place-items: center; }
-    .preview-glow { position: absolute; width: 70%; height: 70%; border-radius: 50%; background: rgba(var(--accent-rgb), .18); filter: blur(75px); }
-    .launcher {
-    .button:hover { transform: translateY(-2px); border-color: rgba(165,107,255,.55); }
-    .button-primary { border-color: var(--accent); background: var(--accent); }
-    .button svg { width: 18px; height: 18px; }
-    .ecosystem {
-      position: relative;
-      width: min(100%, 440px);
-      padding: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 23px;
-      background: linear-gradient(145deg, rgba(31,36,49,.92), rgba(15,18,26,.95));
-      box-shadow: 0 35px 100px rgba(0,0,0,.52), 0 0 55px rgba(var(--accent-rgb), .13);
-      transform: perspective(1000px) rotateY(-7deg) rotateX(3deg);
-      animation: float 6s ease-in-out infinite;
-      min-height: 520px;
-      display: grid;
-      place-items: center;
-    }
-    .launcher-top { display: flex; align-items: center; justify-content: space-between; padding: 5px 5px 15px; color: #aab3c1; font-size: 10px; }
-    .launcher-brand { display: flex; align-items: center; gap: 8px; color: #f4f6fb; font-weight: 700; }
-    .launcher-brand .brand-mark { width: 25px; height: 25px; border-radius: 8px; }
-    .launcher-brand svg { width: 16px; height: 16px; }
-    .launcher-window { padding: 17px; border: 1px solid rgba(255,255,255,.07); border-radius: 16px; background: rgba(9,12,18,.74); }
-    .player-card {
-      position: relative;
-      display: flex;
-      min-height: 170px;
-      align-items: flex-end;
-      justify-content: space-between;
-      overflow: hidden;
-      padding: 18px;
-      border: 1px solid rgba(var(--accent-rgb), .17);
-      border-radius: 13px;
-      background: radial-gradient(ellipse at 68% 32%, rgba(var(--accent-rgb), .28), transparent 45%),
-                  linear-gradient(115deg, rgba(35,42,59,.85), rgba(20,25,36,.92));
-    }
-    .player-card::after {
-    .ecosystem::before {
-      position: absolute;
-      inset: 0;
-      width: 80%;
-      height: 70%;
-      content: "";
-      opacity: .3;
-      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
-      background-size: 20px 20px;
-      mask-image: linear-gradient(130deg, transparent, black);
-      border-radius: 50%;
-      background: rgba(135,59,255,.16);
-      filter: blur(70px);
-    }
-    .player-info, .avatar { position: relative; z-index: 1; }
-    .player-info small { display: block; color: #a5afbe; font-size: 9px; }
-    .player-info strong { display: block; margin-top: 4px; font-size: 18px; letter-spacing: -.04em; }
-    .player-info span { display: inline-flex; margin-top: 7px; color: var(--accent); font-size: 9px; font-weight: 700; }
-    .avatar { width: 75px; height: 103px; margin-right: 23px; margin-bottom: -18px; filter: drop-shadow(0 7px 15px rgba(0,0,0,.4)); }
-    .launcher-bottom { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 13px; }
-    .version-box { padding: 9px 11px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; color: #aab3c1; background: rgba(255,255,255,.025); font-size: 9px; }
-    .version-box strong { display: block; color: #eef1f7; font-size: 10px; }
-    .play-button { display: inline-flex; height: 40px; align-items: center; gap: 9px; padding: 0 18px; border: 0; border-radius: 10px; color: white; background: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .09em; }
-    .play-button svg { width: 12px; height: 12px; }
-    .floating-tag {
-      position: absolute;
-    .ecosystem-core {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 13px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(22,26,36,.85);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 12px 35px rgba(0,0,0,.24);
-      font-size: 9px;
-      font-weight: 650;
-      animation: float 5s ease-in-out infinite;
-      width: 175px;
-      height: 175px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #463461;
-      border-radius: 54px;
-      background: linear-gradient(145deg, #21172e, #111);
-      box-shadow: 0 30px 90px rgba(0,0,0,.5), 0 0 40px rgba(135,59,255,.12);
-    }
-    .floating-tag svg { width: 16px; height: 16px; color: var(--accent); }
-    .tag-top { top: 30px; right: -3px; }
-    .tag-bottom { bottom: 24px; left: -12px; animation-delay: -2s; }
-    section.content-section { padding: 94px 0; }
-    .section-heading { max-width: 650px; margin: 0 auto 43px; text-align: center; }
-    .section-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .15em; font-size: 10px; }
-    h2 { margin: 11px 0 10px; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -.055em; }
-    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .glass-card {
-      position: relative;
-      overflow: hidden;
-      padding: 24px;
-    .ecosystem-core .brand-mark { width: 84px; height: 84px; border-radius: 26px; font-size: 27px; }
-    .orbit-card {
-      position: absolute;
-      z-index: 3;
-      width: 210px;
-      min-height: 118px;
-      padding: 17px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 10px 35px rgba(0,0,0,.12);
-      transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease, background 250ms ease;
-      border-radius: 18px;
-      background: rgba(23,18,31,.94);
-      box-shadow: 0 18px 50px rgba(0,0,0,.35);
-    }
-    .glass-card:hover { transform: translateY(-5px); border-color: rgba(var(--accent-rgb), .32); background: rgba(25,30,41,.88); box-shadow: 0 18px 48px rgba(0,0,0,.25), 0 0 30px rgba(var(--accent-rgb), .07); }
-    .feature-icon {
-    .orbit-card strong { display: block; margin-top: 8px; font-size: 14px; }
-    .orbit-card span { color: var(--muted); font-size: 11px; }
-    .orbit-card.launcher { top: 20px; left: 0; }
-    .orbit-card.mobile { right: -10px; top: 120px; }
-    .orbit-card.ai { bottom: 10px; left: 30px; }
-    .mini-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: rgba(135,59,255,.14); color: var(--accent-2); }
-    .mini-icon svg { width: 21px; height: 21px; }
-    section { padding: 112px 0; }
-    .section-head { max-width: 720px; margin-bottom: 48px; }
-    .section-head.center { margin-inline: auto; text-align: center; }
-    h2 { margin: 10px 0 14px; font-size: clamp(38px, 5vw, 62px); line-height: 1.02; letter-spacing: -.06em; }
-    .section-head p { max-width: 650px; margin: 0; color: var(--muted); font-size: 16px; }
-    .product-section { border-top: 1px solid rgba(41,35,49,.7); }
-    .product-grid { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 70px; }
-    .product-grid.reverse { grid-template-columns: 1.08fr 1fr; }
-    .product-grid.reverse .product-copy { order: 2; }
-    .product-copy h2 { max-width: 560px; }
-    .product-copy > p { max-width: 600px; color: var(--muted); font-size: 15px; }
-    .feature-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 28px 0; }
-    .feature-list article { min-height: 150px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(23,18,31,.45); }
-    .feature-list h3 { margin: 0 0 8px; font-size: 14px; }
-    .feature-list ul { margin: 0; padding-left: 17px; color: #aaa; font-size: 12px; }
-    .feature-list li { margin: 3px 0; }
-    .status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 7px 11px; border: 1px solid #3a3048; border-radius: 999px; color: #d1baff; background: rgba(135,59,255,.08); font-size: 11px; font-weight: 800; }
-    .status::before { width: 7px; height: 7px; content: ""; border-radius: 50%; background: var(--accent-2); }
-    .product-visual {
-      position: relative;
-      min-height: 500px;
-      display: grid;
-      width: 43px;
-      height: 43px;
-      place-items: center;
-      margin-bottom: 20px;
-      border: 1px solid rgba(var(--accent-rgb), .2);
-      border-radius: 13px;
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), .1);
-      transition: color 350ms ease, background 350ms ease;
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      background: radial-gradient(circle at 65% 30%, rgba(135,59,255,.13), transparent 28%), #0d0d0d;
-      overflow: hidden;
-    }
-    .feature-icon svg { width: 21px; height: 21px; }
-    .glass-card h3 { margin: 0 0 9px; font-size: 14px; letter-spacing: -.02em; }
-    .glass-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .steps-wrap {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      counter-reset: steps;
-    .product-visual::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
-    }
-    .step-card { min-height: 220px; }
-    .step-number {
-      display: flex;
-      width: 44px;
-      height: 44px;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 23px;
-      border: 1px solid rgba(var(--accent-rgb), .28);
-      border-radius: 14px;
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), .1);
-      font-size: 12px;
-      font-weight: 800;
-    .launcher-window {
-      position: relative;
-      z-index: 2;
-      width: 84%;
-      height: 350px;
-      padding: 14px;
-      border: 1px solid #3c3545;
-      border-radius: 20px;
-      background: #17141c;
-      box-shadow: 0 35px 80px rgba(0,0,0,.48);
-    }
-    .step-card h3 { font-size: 15px; }
-    .step-card p { font-size: 11px; }
-    .step-arrow { position: absolute; top: 34px; right: 25px; color: rgba(var(--accent-rgb), .42); }
-    .step-arrow svg { width: 18px; height: 18px; }
-    .window-bar { height: 34px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--border); }
-    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #665b70; }
-    .window-dot:first-child { background: var(--accent); }
-    .window-main { height: 278px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding-top: 12px; }
-    .window-side { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; }
-    .side-line { height: 8px; border-radius: 999px; background: #2a2630; }
-    .side-line.active { background: var(--accent); }
-    .window-stage { display: grid; align-content: end; padding: 18px; border: 1px solid #342b40; border-radius: 12px; background: linear-gradient(150deg, #21182c 0%, #0f0f10 70%); }
-    .stage-person { width: 74px; height: 112px; margin: 0 auto -18px; border: 12px solid #5d4a72; border-top-width: 28px; border-radius: 28px 28px 8px 8px; background: #a98272; }
-    .stage-play { height: 44px; margin-top: 22px; border-radius: 10px; background: var(--accent); }
-    .phone-computer { position: relative; z-index: 2; width: 82%; display: flex; align-items: flex-end; justify-content: center; gap: 16px; }
-    .desktop-mini { width: 68%; height: 270px; padding: 12px; border: 2px solid #3b3541; border-radius: 16px 16px 8px 8px; background: #15131a; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
-    .desktop-screen { height: 220px; display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 12px; border-radius: 8px; background: #0f0f11; }
-    .phone-mini { width: 118px; height: 260px; padding: 8px; border: 3px solid #3c3544; border-radius: 24px; background: #17141c; box-shadow: 0 25px 60px rgba(0,0,0,.5); }
-    .phone-screen { height: 100%; padding: 18px 8px 8px; border-radius: 15px; background: #100f12; }
-    .phone-screen .phone-logo { width: 35px; height: 35px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 11px; background: var(--accent); font-weight: 800; }
-    .phone-row { height: 28px; margin: 7px 0; border: 1px solid var(--border); border-radius: 8px; background: #1b1721; }
-    .studio-window { position: relative; z-index: 2; width: 86%; height: 390px; padding: 12px; border: 1px solid #43384e; border-radius: 18px; background: #17141b; box-shadow: 0 35px 90px rgba(0,0,0,.5); }
-    .studio-layout { height: 320px; display: grid; grid-template-columns: 95px 1fr 145px; gap: 10px; padding-top: 12px; }
-    .studio-panel, .studio-preview, .studio-tools { border: 1px solid var(--border); border-radius: 11px; background: #111113; }
-    .studio-preview { display: grid; place-items: center; background: linear-gradient(145deg, #21172c, #0d0d0f); }
-    .studio-preview::before { width: 58%; height: 58%; content: ""; border: 1px solid #5c4772; border-radius: 50%; box-shadow: 0 0 45px rgba(135,59,255,.28); }
-    .studio-tools { padding: 10px; }
-    .tool-line { height: 9px; margin: 8px 0; border-radius: 999px; background: #29232f; }
-    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .product-card { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
-    .card-visual { height: 220px; display: grid; place-items: center; background: radial-gradient(circle at 70% 40%, rgba(135,59,255,.16), transparent 38%), #100f12; }
-    .card-mock { width: 72%; height: 150px; border: 1px solid #453950; border-radius: 15px; background: #17141c; box-shadow: 0 22px 50px rgba(0,0,0,.38); }
-    .card-mock.mobile { width: 92px; height: 164px; border-radius: 22px; padding: 10px; }
-    .card-mock.ai { height: 128px; }
-    .card-body { padding: 24px; }
-    .card-body h3 { margin: 0 0 7px; font-size: 20px; }
-    .card-body p { min-height: 68px; color: var(--muted); font-size: 13px; }
-    .card-body ul { min-height: 88px; margin: 14px 0 20px; padding-left: 18px; color: #bbb; font-size: 12px; }
-    .card-status { display: inline-flex; margin-bottom: 14px; padding: 5px 9px; border: 1px solid #3a3048; border-radius: 999px; color: #d0b9ff; font-size: 10px; font-weight: 800; }
-    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .value-card { min-height: 180px; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: #111; }
-    .value-number { color: var(--accent-2); font-size: 12px; font-weight: 800; }
-    .value-card h3 { margin: 30px 0 7px; font-size: 17px; }
-    .value-card p { color: var(--muted); font-size: 12px; }
-    .community {
-      position: relative;
-      display: flex;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      padding: 34px;
-      border: 1px solid rgba(var(--accent-rgb), .2);
-      border-radius: 22px;
-      background: radial-gradient(ellipse at 92% 10%, rgba(var(--accent-rgb), .14), transparent 45%), var(--surface);
-      backdrop-filter: blur(18px);
-      gap: 30px;
-      padding: 42px;
-      border: 1px solid #3a3048;
-      border-radius: 28px;
-      background: linear-gradient(100deg, rgba(135,59,255,.11), transparent 55%), #111;
-    }
-    .community h2 { margin-top: 0; font-size: 27px; }
-    .community p { max-width: 520px; margin: 0; color: var(--muted); font-size: 12px; }
-    .community-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
-    footer { padding: 30px 0 35px; border-top: 1px solid rgba(255,255,255,.06); }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .copyright { color: #828b99; font-size: 10px; }
-    .footer-link { display: inline-flex; align-items: center; gap: 8px; color: #bfc6d1; font-size: 10px; transition: color 180ms ease; }
-    .footer-link:hover { color: var(--accent); }
-    .footer-link svg { width: 16px; height: 16px; color: #ff5050; }
-    .toast {
-      position: fixed;
-      z-index: 40;
-      right: 22px;
-      bottom: 22px;
-      padding: 12px 16px;
-      border: 1px solid rgba(var(--accent-rgb), .32);
-      border-radius: 12px;
-      color: var(--text);
-      background: var(--surface-strong);
-      box-shadow: var(--shadow);
-      font-size: 12px;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 200ms ease, transform 200ms ease;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 650ms ease, transform 650ms ease; }
-    .community h2 { margin: 8px 0 12px; max-width: 700px; font-size: clamp(38px, 5vw, 58px); }
-    .community p { max-width: 680px; margin: 0; color: var(--muted); }
-    .news-empty { min-height: 220px; display: grid; place-items: center; text-align: center; border: 1px dashed #3a3048; border-radius: 22px; background: rgba(23,18,31,.32); }
-    .news-empty strong { display: block; margin-bottom: 5px; font-size: 18px; }
-    .news-empty p { margin: 0; color: var(--muted); font-size: 13px; }
-    .faq-list { max-width: 900px; margin-inline: auto; }
-    .faq-item { border-bottom: 1px solid var(--border); }
-    .faq-item summary { position: relative; padding: 22px 48px 22px 0; cursor: pointer; list-style: none; font-size: 16px; font-weight: 800; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { position: absolute; right: 8px; top: 20px; content: "+"; color: var(--accent-2); font-size: 24px; }
-    .faq-item[open] summary::after { content: "−"; }
-    .faq-item p { max-width: 760px; margin: -6px 0 22px; color: var(--muted); font-size: 14px; }
-    footer { padding: 52px 0 34px; border-top: 1px solid var(--border); background: #0b0b0b; }
-    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
-    .footer-description { max-width: 420px; margin: 16px 0 0; color: var(--muted); font-size: 13px; }
-    .footer-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; color: #bbb; font-size: 13px; }
-    .copyright { margin-top: 40px; color: #777; font-size: 11px; }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    @keyframes glow-drift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 1%, 0) scale(1.08); } }
-    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-    @media (max-width: 900px) {
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-    @media (max-width: 980px) {
-      .nav-links { display: none; }
-      .nav-links.open {
-        position: absolute;
-        top: 78px;
-        left: 0;
-        width: 100%;
-        display: grid;
-        gap: 4px;
-        padding: 12px;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        background: #111;
-      }
-      .nav-links.open a { padding: 10px 12px; }
-      .menu-button { display: grid; place-items: center; }
-      .nav-download { display: none; }
-      .hero { min-height: auto; }
-      .hero-layout { grid-template-columns: 1fr; gap: 35px; }
-      .hero-content { text-align: center; }
-      .hero-brand, .hero-buttons, .stats { justify-content: center; }
-      .hero-copy { margin-inline: auto; }
-      .preview-area { min-height: 370px; }
-      .launcher { transform: none; }
-      .tag-top { right: 4%; }
-      .tag-bottom { left: 3%; }
-      .hero-grid, .product-grid, .product-grid.reverse { grid-template-columns: 1fr; }
-      .hero-grid > *, .product-grid > * { min-width: 0; }
-      .product-grid.reverse .product-copy { order: 0; }
-      .ecosystem { max-width: 620px; width: 100%; margin-inline: auto; }
-      .cards-grid { grid-template-columns: 1fr 1fr; }
-      .product-card:last-child { grid-column: span 2; }
-    }
-    @media (max-width: 680px) {
-      .container { width: min(100% - 32px, 520px); }
-      .topbar-wrap { top: 10px; padding-inline: 10px; }
-      .topbar { min-height: 58px; padding: 7px 8px 7px 12px; }
-      .brand { font-size: 12px; gap: 7px; }
-      .brand-mark { width: 32px; height: 32px; }
-      .nav-links { display: none; }
-      .theme-switch { padding: 8px 10px; font-size: 10px; }
-      .hero { padding: 122px 0 55px; }
-      .hero-brand { gap: 11px; margin-top: 22px; }
-      .hero-mark { width: 54px; height: 54px; border-radius: 17px; }
-      h1 { font-size: clamp(35px, 10vw, 48px); }
-      .hero-copy { font-size: 13px; }
-      .hero-buttons { flex-direction: column; align-items: stretch; }
-      .container { width: min(100% - 32px, 560px); }
-      .topbar { top: 8px; width: calc(100% - 16px); min-height: 58px; padding: 7px 8px 7px 12px; }
-      .brand { font-size: 15px; }
-      .brand-mark { width: 34px; height: 34px; }
-      .hero { padding: 112px 0 58px; }
-      .hero-grid { gap: 40px; }
-      h1 { font-size: clamp(48px, 15vw, 68px); }
-      .hero-copy { font-size: 15px; }
-      .button-row { flex-direction: column; }
-      .button { width: 100%; }
-      .stats { gap: 7px; }
-      .stat { font-size: 9px; }
-      .preview-area { min-height: 310px; }
-      .launcher { padding: 10px; border-radius: 18px; }
-      .launcher-window { padding: 11px; }
-      .player-card { min-height: 145px; padding: 13px; }
-      .avatar { width: 61px; height: 86px; margin-right: 9px; }
-      .floating-tag { padding: 8px 10px; }
-      .tag-top { top: 4px; right: -4px; }
-      .tag-bottom { bottom: 2px; left: -4px; }
-      section.content-section { padding: 65px 0; }
-      .section-heading { margin-bottom: 28px; }
-      .feature-grid, .steps-wrap { grid-template-columns: 1fr; gap: 11px; }
-      .glass-card { padding: 20px; }
-      .feature-icon { margin-bottom: 15px; }
-      .step-card { min-height: 0; }
-      .step-number { margin-bottom: 15px; }
-      .community { align-items: stretch; flex-direction: column; padding: 24px; }
-      .community h2 { font-size: 24px; }
-      .community-actions { flex-direction: column; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .ecosystem { min-height: 440px; }
-      .ecosystem-core { width: 130px; height: 130px; border-radius: 42px; }
-      .ecosystem-core .brand-mark { width: 68px; height: 68px; }
-      .orbit-card { width: 180px; }
-      .orbit-card.launcher { top: 4px; }
-      .orbit-card.mobile { right: 0; top: 138px; }
-      .orbit-card.ai { bottom: 0; left: 0; }
-      section { padding: 78px 0; }
-      h2 { font-size: 40px; }
-      .section-head { margin-bottom: 34px; }
-      .product-grid { gap: 34px; }
-      .feature-list { grid-template-columns: 1fr; }
-      .feature-list article { min-height: 0; }
-      .product-visual { min-height: 390px; }
-      .launcher-window { height: 300px; }
-      .window-main { height: 232px; grid-template-columns: 70px 1fr; }
-      .studio-window { height: 320px; }
-      .studio-layout { height: 250px; grid-template-columns: 55px 1fr 80px; }
-      .desktop-mini { height: 220px; }
-      .desktop-screen { height: 170px; }
-      .phone-mini { width: 98px; height: 230px; }
-      .cards-grid, .values-grid { grid-template-columns: 1fr; }
-      .product-card:last-child { grid-column: auto; }
-      .card-body p, .card-body ul { min-height: 0; }
-      .community { grid-template-columns: 1fr; padding: 26px; }
-      .community h2 { font-size: 40px; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
 </head>
 <body>
-  <header class="topbar-wrap">
-  <header>
-    <nav class="topbar" aria-label="Nawigacja główna">
-      <a class="brand" href="#start" aria-label="VexroClient — strona główna">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M5 7h6l5 13 5-13h6L18.6 26h-5.2L5 7Z" fill="currentColor"/></svg>
-        </span>
-        <span>VexroClient</span>
-      <a class="brand" href="#start" aria-label="BQQQRT — strona główna">
-        <span class="brand-mark" aria-hidden="true">BQ</span>
-        <span>BQQQRT</span>
-      </a>
-      <div class="nav-links">
-        <a href="#funkcje">Funkcje</a>
-        <a href="#instalacja">Instalacja</a>
-      <div class="nav-links" id="navLinks">
-        <a href="#start">Strona główna</a>
-        <a href="#produkty">Produkty</a>
-        <a href="#o-nas">O nas</a>
+  <header class="topbar" data-site-header>
+    <nav class="nav container" aria-label="Główna nawigacja">
+      <a class="brand" href="./" aria-label="BQQQRT — strona główna"><img src="./assets/logo.svg" alt="" width="38" height="38"><span>BQQQRT</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Otwórz menu"><span></span><span></span></button>
+      <div class="nav-links" id="mainMenu">
+        <a class="active" href="./">Strona główna</a>
+        <a href="#aplikacje">Moje aplikacje</a>
+        <a href="#projekty">Projekty</a>
         <a href="#aktualnosci">Aktualności</a>
+        <a href="#o-mnie">O mnie</a>
         <a href="#spolecznosc">Społeczność</a>
         <a href="#kontakt">Kontakt</a>
       </div>
-      <div class="nav-actions">
-        <button class="theme-switch" id="themeToggle" type="button" aria-label="Zmień motyw kolorystyczny">
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span id="themeLabel">iOS Blue</span>
-        </button>
-      </div>
-      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Otwórz menu">☰</button>
-      <a class="nav-download" href="#produkty">Poznaj ekosystem</a>
     </nav>
   </header>
+
   <main>
     <section class="hero" id="start">
-      <div class="container hero-layout">
-        <div class="hero-content">
-          <span class="eyebrow"><span class="eyebrow-dot"></span>Wersja 2.0 <span aria-hidden="true">•</span> Minecraft Fabric 1.21.4</span>
-          <div class="hero-brand">
-            <span class="hero-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none"><path d="M4 5h7l5 14 5-14h7L18.7 27h-5.4L4 5Z" fill="currentColor"/></svg>
-            </span>
-            <h1>Vexro<span>Client</span></h1>
       <div class="container hero-grid">
-        <div class="reveal">
-          <span class="eyebrow">Ekosystem BQQQRT</span>
-          <h1>TECHNOLOGIA.<br><span>BEZ OGRANICZEŃ.</span></h1>
-          <p class="hero-copy">Poznaj BQQQRT — ekosystem aplikacji stworzonych z myślą o graczach, twórcach i osobach, które chcą robić więcej.</p>
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Niezależny twórca technologii</span>
+          <h1>BQQQRT</h1>
+          <p class="hero-slogan">Tworzę. Rozwijam. Innowacje.</p>
+          <p class="hero-description">Projektuję i rozwijam aplikacje oraz narzędzia dla graczy, twórców i osób, które chcą działać sprawniej. Tu znajdziesz moje aktualne i przyszłe projekty.</p>
           <div class="button-row">
-            <a class="button button-primary" href="#produkty">Poznaj nasze produkty</a>
-            <a class="button" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">Dołącz do Discorda</a>
+            <a class="button button-primary" href="#aplikacje">Zobacz moje aplikacje</a>
+            <a class="button" href="#spolecznosc">Dołącz do społeczności</a>
           </div>
-          <p class="hero-copy">Nowoczesny launcher i client PvP dla Minecraft 1.21.4 z wbudowanym asystentem Vexro AI, własnymi pelerynkami 3D oraz maksymalną liczbą FPS.</p>
-          <div class="hero-buttons">
-            <a class="button button-primary" href="./VexroClient-Setup.exe" download="VexroClient-Setup.exe">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Pobierz VexroClient (Windows)
-            </a>
-            <a class="button button-glass" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8.5c2.6-1.3 5.4-1.3 8 0l1 7c-2.2 1.7-7.8 1.7-10 0l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13h.01M14.5 13h.01M8.5 9 6.8 7.5M15.5 9l1.7-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Dołącz na Discorda
-            </a>
         </div>
-        <div class="ecosystem reveal" aria-label="Ekosystem produktów BQQQRT">
-          <div class="ecosystem-core"><span class="brand-mark">BQ</span></div>
-          <article class="orbit-card launcher">
-            <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4zM8 17l-2 3m10-3 2 3M8 7V4m8 3V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-            <strong>BQQQRT Launcher</strong><span>Minecraft. Twoje zasady.</span>
-          </article>
-          <article class="orbit-card mobile">
-            <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-            <strong>BQQQRT Mobile</strong><span>Ekosystem w kieszeni.</span>
-          </article>
-          <article class="orbit-card ai">
-            <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m18 16 .8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8L18 16Z" stroke="currentColor" stroke-width="1.2"/></svg></span>
-            <strong>BQQQRT AI Studio</strong><span>Pomysł na gotowy film.</span>
-          </article>
+        <div class="hero-visual reveal" aria-label="Ekosystem aplikacji BQQQRT">
+          <div class="hero-orbit orbit-one"><span class="orbit-icon">ML</span><div><b>BQQQRT Launcher</b><small>Minecraft</small></div></div>
+          <div class="hero-orbit orbit-two"><span class="orbit-icon">MP</span><div><b>BQQQRT Mobile</b><small>Mobilnie i na PC</small></div></div>
+          <div class="hero-orbit orbit-three"><span class="orbit-icon">AI</span><div><b>AutoShorts Studio</b><small>AI i montaż</small></div></div>
+          <div class="hero-mark"><img src="./assets/logo.svg" alt="Logo BQQQRT"></div>
         </div>
       </div>
     </section>
-    <section class="product-section" id="launcher">
-      <div class="container product-grid">
-        <div class="product-copy reveal">
-          <span class="kicker">BQQQRT Launcher</span>
-          <span class="status">W trakcie rozwoju</span>
-          <h2>TWÓJ MINECRAFT.<br>TWOJE ZASADY.</h2>
-          <p>BQQQRT Launcher to projekt launchera Minecraft stworzonego z myślą o wygodzie, personalizacji i łatwym zarządzaniu grą. Naszym celem jest połączenie najważniejszych funkcji w jednym nowoczesnym miejscu.</p>
-          <div class="feature-list">
-            <article><h3>Zarządzanie grą</h3><ul><li>wygodny interfejs launchera</li><li>zarządzanie wersjami</li><li>organizowanie instalacji</li><li>ustawienia gry i panel użytkownika</li></ul></article>
-            <article><h3>Personalizacja</h3><ul><li>własny wygląd launchera</li><li>motywy i ustawienia interfejsu</li><li>dostosowanie doświadczenia</li><li>kosmetyczne elementy projektu</li></ul></article>
-            <article><h3>Moduły i dodatki</h3><ul><li>planowane integracje z modami</li><li>funkcje kosmetyczne</li><li>zarządzanie dodatkami</li><li>kolejne moduły w przyszłości</li></ul></article>
-            <article><h3>Konta</h3><ul><li>planowane przełączanie kont Java</li><li>poprzez odpowiedni mod w grze</li><li>bez dodatkowego konta BQQQRT</li><li>Bedrock dopiero po wdrożeniu i testach</li></ul></article>
-          </div>
-          <div class="stats" aria-label="Najważniejsze informacje">
-            <span class="stat"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M6 6l8 8m0-8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>64-bit Java Auto</span>
-            <span class="stat"><svg viewBox="0 0 20 20" fill="none"><path d="M4 5h12v10H4zM7 3v4m6-4v4M7 13h2m2 0h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Fabric 1.21.4</span>
-            <span class="stat"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 7l4.8.6-3.5 3.2.9 4.7-4.2-2.4-4.2 2.4.9-4.7-3.5-3.2L8 7l2-4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wbudowane Vexro AI</span>
-            <span class="stat"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.7c0 3.6-2.5 6.3-6 7.8-3.5-1.5-6-4.2-6-7.8V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 9.8 1.7 1.7 3.5-3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>100% Za darmo</span>
-          </div>
-          <div class="button-row"><a class="button" href="#produkty">Poznaj launcher</a></div>
-        </div>
-        <div class="preview-area" aria-label="Podgląd launchera VexroClient">
-          <div class="preview-glow"></div>
-          <div class="floating-tag tag-top"><svg viewBox="0 0 20 20" fill="none"><path d="m10 2 2.1 5.2L18 8l-4.4 3.8 1.4 5.7-5-3-5 3 1.4-5.7L2 8l5.9-.8L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Vexro AI aktywne</div>
-          <div class="launcher">
-            <div class="launcher-top">
-              <div class="launcher-brand">
-                <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M5 7h6l5 13 5-13h6L18.6 26h-5.2L5 7Z" fill="currentColor"/></svg></span>
-                VexroClient
-              </div>
-              <span>● &nbsp;Wersja 2.0</span>
-        <div class="product-visual reveal" aria-label="Grafika launchera BQQQRT">
-          <div class="launcher-window">
-            <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
-            <div class="window-main">
-              <div class="window-side"><span class="side-line active"></span><span class="side-line"></span><span class="side-line"></span><span class="side-line"></span></div>
-              <div class="window-stage"><div class="stage-person"></div><div class="stage-play"></div></div>
-            </div>
-            <div class="launcher-window">
-              <div class="player-card">
-                <div class="player-info"><small>WITAJ PONOWNIE</small><strong>Graczu</strong><span>✦ &nbsp;VEXRO MEMBER</span></div>
-                <svg class="avatar" viewBox="0 0 80 110" aria-label="Ilustracja postaci Minecraft" role="img">
-                  <path fill="#202c43" d="M16 33h48v62H16z"/><path fill="#384b6d" d="M16 33h48v12H16z"/><path fill="#d9a77d" d="M23 7h34v34H23z"/><path fill="#534132" d="M23 7h34v12H23z"/><path fill="#eef3fc" d="M28 22h7v7h-7zm17 0h7v7h-7z"/><path fill="#263149" d="M30 24h4v4h-4zm17 0h4v4h-4z"/><path fill="#aa715f" d="M35 32h10v5H35z"/><path fill="#5675a5" d="M16 45H5v35h11zm48 0h11v35H64z"/><path fill="#26344c" d="M23 95h15v14H23zm19 0h15v14H42z"/><path fill="#6d8fc2" d="M16 46h48v9H16z"/>
-                </svg>
-              </div>
-              <div class="launcher-bottom">
-                <div class="version-box">WYBRANY PROFIL<strong>Fabric 1.21.4</strong></div>
-                <div class="play-button"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.5v13L16 10 6 3.5Z"/></svg>GRAJ</div>
-              </div>
-            </div>
-          </div>
-          <div class="floating-tag tag-bottom"><svg viewBox="0 0 20 20" fill="none"><path d="M3 15V9m5 6V5m5 10v-4m5 4V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Wydajność bez kompromisów</div>
-        </div>
-      </div>
-    </section>
-    <section class="content-section" id="funkcje">
+
+    <section class="section" id="aplikacje">
       <div class="container">
         <div class="section-heading reveal">
-          <span class="section-kicker">Stworzone dla graczy</span>
-          <h2>Dlaczego VexroClient?</h2>
-          <p>Wszystko, czego potrzebujesz do płynnej i wygodnej gry — w jednym miejscu.</p>
-    <section class="product-section" id="mobile">
-      <div class="container product-grid reverse">
-        <div class="product-copy reveal">
-          <span class="kicker">BQQQRT Mobile</span>
-          <span class="status">Planowany</span>
-          <h2>BQQQRT.<br>ZAWSZE POD RĘKĄ.</h2>
-          <p>BQQQRT Mobile to planowana aplikacja na telefon, która ma rozszerzać możliwości ekosystemu BQQQRT i współpracować z aplikacją komputerową.</p>
-          <div class="feature-list">
-            <article><h3>Połączenie z komputerem</h3><ul><li>połączenie z BQQQRT na PC</li><li>wybrane synchronizowane dane</li><li>komunikacja między urządzeniami</li><li>mobilny dostęp do funkcji</li></ul></article>
-            <article><h3>Panel mobilny</h3><ul><li>nowoczesny ekran główny</li><li>przejrzysta nawigacja</li><li>powiadomienia i ustawienia</li><li>zarządzanie urządzeniem</li></ul></article>
-            <article><h3>Synchronizacja</h3><ul><li>obsługiwane dane</li><li>widoczny status połączenia</li><li>informacja o błędach</li><li>ponowne połączenie urządzeń</li></ul></article>
-          </div>
-          <div class="button-row"><a class="button" href="#produkty">Poznaj aplikację</a></div>
+          <span class="kicker">Moje aplikacje</span>
+          <h2>Produkty stworzone<br>pod konkretną ideę.</h2>
+          <p>Każdy projekt rozwijam jako osobne narzędzie z własnym zakresem i kierunkiem rozwoju.</p>
         </div>
-        <div class="feature-grid">
-          <article class="glass-card reveal">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-            <h3>Maksymalne FPS &amp; Optymalizacja</h3>
-            <p>Automatyczna instalacja 64-bitowej Javy, Fabric API oraz lekkiego silnika renderowania, by gra działała płynnie.</p>
+        <div class="app-grid">
+          <article class="app-card reveal">
+            <div class="app-preview preview-launcher">
+              <div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-launcher"><div class="mock-sidebar"><b></b><i></i><i></i><i></i></div><div class="mock-stage"><div class="stage-character"></div><div class="stage-button"></div></div></div></div>
+            </div>
+            <div class="app-card-body">
+              <div class="card-meta"><span>Launcher</span><span class="status">W rozwoju</span></div>
+              <h3>BQQQRT Launcher</h3>
+              <p>Nowoczesny launcher Minecraft z naciskiem na wygodę, personalizację i przejrzyste zarządzanie wersjami gry.</p>
+              <ul><li>Zarządzanie wersjami i instalacjami</li><li>Personalizacja interfejsu</li><li>Przyszłe moduły i dodatki</li></ul>
+              <a class="text-link" href="./launcher/">Poznaj Launcher <span>↗</span></a>
+            </div>
           </article>
-          <article class="glass-card reveal">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7v5c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 10 4 3 4-3m-4 3v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Pelerynki i Skrzydła 3D</h3>
-            <p>Własny system kosmetyków oraz ranga w grze dla graczy VexroClienta. Wyróżnij się na serwerze.</p>
+
+          <article class="app-card reveal">
+            <div class="app-preview preview-mobile">
+              <div class="device-composition"><div class="mock-laptop"><div class="laptop-screen"><i></i><i></i><i></i></div></div><div class="mock-phone"><b>BQ</b><i></i><i></i><i></i></div></div>
+            </div>
+            <div class="app-card-body">
+              <div class="card-meta"><span>Mobilnie</span><span class="status planned">Planowany</span></div>
+              <h3>BQQQRT Mobile</h3>
+              <p>Aplikacja mobilna rozszerzająca ekosystem BQQQRT i umożliwiająca współpracę z aplikacją komputerową.</p>
+              <ul><li>Połączenie z komputerem</li><li>Mobilny panel urządzenia</li><li>Synchronizacja obsługiwanych danych</li></ul>
+              <a class="text-link" href="./mobile/">Poznaj Mobile <span>↗</span></a>
+            </div>
           </article>
-          <article class="glass-card reveal">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a8 8 0 0 0-5 14.2V21h10v-3.8A8 8 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 21h6m-4-7 2-4m-4 4 2-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-            <h3>Studio Skinów 3D</h3>
-            <p>Podgląd skina 3D w launcherze oraz pełna obsługa skinów na serwerach i w trybie singleplayer.</p>
-          </article>
-          <article class="glass-card reveal">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5H15V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 12h.01M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <h3>Asystent Vexro AI</h3>
-            <p>Inteligentny pomocnik wbudowany bezpośrednio w launcher, który odpowiada na pytania o ustawienia i grę.</p>
-          </article>
-          <article class="glass-card reveal">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 9a7 7 0 0 1 11.6-2L20 12M4 12l2.7 5a7 7 0 0 0 11.6-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Konto z gry (IAS) &amp; Auto-Updater</h3>
-            <p>Szybkie przełączanie kont bez restartu Minecrafta oraz automatyczne aktualizacje z GitHub Releases.</p>
-          </article>
-          <article class="glass-card reveal">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m9 13 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Czysty interfejs iOS / Mint</h3>
-            <p>Nowoczesny wygląd bez reklam, z wyborem motywu kolorystycznego dopasowanego do Ciebie.</p>
-          </article>
-        <div class="product-visual reveal" aria-label="Grafika telefonu i komputera BQQQRT Mobile">
-          <div class="phone-computer">
-            <div class="desktop-mini"><div class="desktop-screen"><div class="window-side"></div><div class="window-stage"></div></div></div>
-            <div class="phone-mini"><div class="phone-screen"><div class="phone-logo">BQ</div><div class="phone-row"></div><div class="phone-row"></div><div class="phone-row"></div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="content-section" id="instalacja">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">Szybki start</span>
-          <h2>Jak zacząć w 3 krokach?</h2>
-          <p>Od pobrania do gry dzielą Cię tylko trzy proste kroki.</p>
-    <section class="product-section" id="ai-studio">
-      <div class="container product-grid">
-        <div class="product-copy reveal">
-          <span class="kicker">BQQQRT AI Studio</span>
-          <span class="status">Planowany</span>
-          <h2>POMYSŁ ZAMIENIONY<br>W GOTOWY FILM.</h2>
-          <p>BQQQRT AI Studio to planowane narzędzie do tworzenia krótkich filmów przy użyciu sztucznej inteligencji — od pomysłu i scenariusza, przez narrację i materiały, aż po gotowy film.</p>
-          <div class="feature-list">
-            <article><h3>Generator AI</h3><ul><li>pomysły i scenariusze</li><li>kategoria i styl</li><li>długość filmu i format obrazu</li></ul></article>
-            <article><h3>Narracja i materiały</h3><ul><li>narracja i wybór głosu</li><li>prędkość i napisy</li><li>dobieranie materiałów wizualnych</li></ul></article>
-            <article><h3>Montaż i biblioteka</h3><ul><li>łączenie materiałów i podgląd</li><li>eksport i projekty</li><li>szkice, gotowe filmy i archiwum</li></ul></article>
-            <article><h3>Automatyzacja i publikacja</h3><ul><li>kolejka i harmonogram</li><li>planowanie przygotowanych publikacji</li><li>integracje dopiero po oficjalnym wdrożeniu</li></ul></article>
-          </div>
-          <div class="button-row"><a class="button" href="#produkty">Poznaj AI Studio</a><a class="button" href="#faq">Zobacz FAQ</a></div>
-        </div>
-        <div class="steps-wrap">
-          <article class="glass-card step-card reveal">
-            <span class="step-number">01</span>
-            <span class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Pobierz instalator</h3>
-            <p>Pobierz VexroClient-Setup.exe i uruchom go na Windows 10 lub Windows 11.</p>
-            <a class="button button-primary" href="./VexroClient-Setup.exe" download="VexroClient-Setup.exe">Pobierz instalator</a>
-        <div class="product-visual reveal" aria-label="Grafika aplikacji BQQQRT AI Studio">
-          <div class="studio-window">
-            <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
-            <div class="studio-layout"><div class="studio-panel"></div><div class="studio-preview"></div><div class="studio-tools"><div class="tool-line"></div><div class="tool-line"></div><div class="tool-line"></div><div class="tool-line"></div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="produkty">
-      <div class="container">
-        <div class="section-head center reveal"><span class="kicker">Nasze produkty</span><h2>W jednym ekosystemie.</h2></div>
-        <div class="cards-grid">
-          <article class="product-card reveal">
-            <div class="card-visual"><div class="card-mock"></div></div>
-            <div class="card-body"><span class="card-status">W trakcie rozwoju</span><h3>BQQQRT Launcher</h3><p>Nowoczesny launcher Minecraft z funkcjami personalizacji i wygodnym zarządzaniem grą.</p><ul><li>Zarządzanie wersjami</li><li>Personalizacja</li><li>Moduły i dodatki</li></ul><a class="button" href="#launcher">Dowiedz się więcej</a></div>
-          </article>
-          <article class="glass-card step-card reveal">
-            <span class="step-number">02</span>
-            <span class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Wybierz wersję i RAM</h3>
-            <p>Ustaw ilość pamięci i wybierz profil Fabric 1.21.4 w launcherze.</p>
-          <article class="product-card reveal">
-            <div class="card-visual"><div class="card-mock mobile"></div></div>
-            <div class="card-body"><span class="card-status">Planowany</span><h3>BQQQRT Mobile</h3><p>Mobilne centrum ekosystemu BQQQRT. Połącz telefon z komputerem.</p><ul><li>Połączenie z PC</li><li>Panel mobilny</li><li>Synchronizacja</li></ul><a class="button" href="#mobile">Dowiedz się więcej</a></div>
-          </article>
-          <article class="glass-card step-card reveal">
-            <span class="step-number">03</span>
-            <h3>Kliknij GRAJ</h3>
-            <p>Launcher sam pobierze wszystkie wymagane pliki i uruchomi grę.</p>
-          <article class="product-card reveal">
-            <div class="card-visual"><div class="card-mock ai"></div></div>
-            <div class="card-body"><span class="card-status">Planowany</span><h3>BQQQRT AI Studio</h3><p>Twórz, edytuj i przygotowuj filmy AI w jednym miejscu.</p><ul><li>Generator scenariuszy</li><li>Narracja i montaż</li><li>Biblioteka projektów</li></ul><a class="button" href="#ai-studio">Dowiedz się więcej</a></div>
+
+          <article class="app-card reveal">
+            <div class="app-preview preview-ai">
+              <div class="studio-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="studio-layout"><div class="studio-rail"></div><div class="studio-canvas"></div><div class="studio-tools"><i></i><i></i><i></i><i></i></div></div></div>
+            </div>
+            <div class="app-card-body">
+              <div class="card-meta"><span>Desktop</span><span class="status planned">Planowany</span></div>
+              <h3>AutoShorts Studio</h3>
+              <p>Aplikacja desktopowa do tworzenia, montażu i automatyzacji krótkich filmów przy użyciu sztucznej inteligencji.</p>
+              <ul><li>Generowanie pomysłów i scenariuszy</li><li>Narracja, materiały i montaż</li><li>Kolejki i zarządzanie publikacjami</li></ul>
+              <a class="text-link" href="./autoshorts/">Poznaj AutoShorts <span>↗</span></a>
+            </div>
           </article>
         </div>
       </div>
     </section>
-    <section class="content-section" id="spolecznosc">
-    <section id="o-nas">
+
+    <section class="section projects-section" id="projekty">
       <div class="container">
-        <div class="section-head center reveal"><span class="kicker">Dlaczego BQQQRT</span><h2>JEDNA MARKA.<br>WIELE MOŻLIWOŚCI.</h2></div>
-        <div class="values-grid">
-          <article class="value-card reveal"><span class="value-number">01</span><h3>Nowoczesne rozwiązania</h3><p>Stawiamy na praktyczne technologie i aktualny, czytelny projekt.</p></article>
-          <article class="value-card reveal"><span class="value-number">02</span><h3>Wygoda użytkowania</h3><p>Funkcje powinny być łatwe do znalezienia i przyjemne w codziennym użyciu.</p></article>
-          <article class="value-card reveal"><span class="value-number">03</span><h3>Rozwój i aktualizacje</h3><p>Ekosystem rozwijamy etapami i informujemy o rzeczywistych zmianach.</p></article>
-          <article class="value-card reveal"><span class="value-number">04</span><h3>Spójny ekosystem</h3><p>Produkty łączy wspólna marka i kierunek projektowania.</p></article>
-          <article class="value-card reveal"><span class="value-number">05</span><h3>Prostota obsługi</h3><p>Minimalizujemy zbędne kroki i zachowujemy przejrzystą nawigację.</p></article>
-          <article class="value-card reveal"><span class="value-number">06</span><h3>Kreatywność i technologia</h3><p>Łączymy praktyczne narzędzia z możliwością tworzenia nowych rzeczy.</p></article>
+        <div class="section-heading split reveal">
+          <div><span class="kicker">Najnowsze projekty</span><h2>Tworzę. Testuję.<br>Ulepszam.</h2></div>
+          <p>Aktualnie moje projekty obejmują aplikacje, narzędzia i eksperymenty technologiczne. Kolejne będą publikowane wraz z ich rozwinięciem.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal"><span class="project-number">01</span><h3>BQQQRT Launcher</h3><p>Systemowe narzędzie dla Minecrafta rozwijane z myślą o wygodzie i personalizacji.</p><a href="./launcher/">Zobacz projekt ↗</a></article>
+          <article class="project-card reveal"><span class="project-number">02</span><h3>BQQQRT Mobile</h3><p>Projekt aplikacji mobilnej współpracującej z ekosystemem BQQQRT i komputerem.</p><a href="./mobile/">Zobacz projekt ↗</a></article>
+          <article class="project-card reveal"><span class="project-number">03</span><h3>AutoShorts Studio</h3><p>Projekt narzędzia AI do tworzenia i przygotowywania filmów z większą automatyzacją.</p><a href="./autoshorts/">Zobacz projekt ↗</a></article>
         </div>
       </div>
     </section>
-    <section id="spolecznosc">
+
+    <section class="section" id="aktualnosci">
       <div class="container">
-        <div class="community reveal">
-          <div>
-            <span class="section-kicker">Dołącz do nas</span>
-            <h2>Graj razem z Vexro.</h2>
-            <p>Dołącz do społeczności strefa_bartu i bądź na bieżąco z VexroClientem.</p>
-          </div>
-          <div class="community-actions">
-            <a class="button button-primary" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8.5c2.6-1.3 5.4-1.3 8 0l1 7c-2.2 1.7-7.8 1.7-10 0l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13h.01M14.5 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Dołącz na Discorda
-            </a>
-            <a class="button button-glass" href="./VexroClient-Setup.exe" download="VexroClient-Setup.exe">Najnowsza wersja ↗</a>
-          </div>
-          <div><span class="kicker">Społeczność</span><h2>DOŁĄCZ DO NASZEJ SPOŁECZNOŚCI.</h2><p>Obserwuj rozwój projektów BQQQRT, rozmawiaj z innymi użytkownikami, zgłaszaj pomysły i bądź na bieżąco z nowościami.</p></div>
-          <div class="button-row"><a class="button button-primary" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">Discord</a><a class="button" href="https://www.youtube.com/@xBart_YT" target="_blank" rel="noopener noreferrer">YouTube</a></div>
-        </div>
+        <div class="section-heading reveal"><span class="kicker">Aktualności</span><h2>Co dzieje się w BQQQRT.</h2></div>
+        <div class="empty-state reveal"><span class="empty-icon">N</span><div><h3>Aktualności są w przygotowaniu</h3><p>Nowe wersje, postępy i zapowiedzi pojawią się tutaj po ich opublikowaniu.</p></div></div>
       </div>
     </section>
-    <section id="aktualnosci">
-      <div class="container">
-        <div class="section-head reveal"><span class="kicker">Aktualności</span><h2>Co nowego?</h2></div>
-        <div class="news-empty reveal"><div><strong>Brak opublikowanych aktualności</strong><p>Nowe wersje, aktualizacje i zapowiedzi pojawią się tutaj po ich opublikowaniu.</p></div></div>
+
+    <section class="section about-section" id="o-mnie">
+      <div class="container about-grid">
+        <div class="about-mark reveal"><img src="./assets/logo.svg" alt=""></div>
+        <div class="reveal"><span class="kicker">O mnie</span><h2>Niezależny twórca.<br>Własne pomysły.</h2><p>Tworzę aplikacje i projekty technologiczne pod własną marką BQQQRT. Łączę praktyczne rozwiązania z nowoczesnym designem i koncentruję się na narzędziach, które mogą realnie usprawniać codzienną pracę i rozrywkę.</p></div>
       </div>
     </section>
-    <section id="faq">
-      <div class="container">
-        <div class="section-head center reveal"><span class="kicker">FAQ</span><h2>Pytania i odpowiedzi.</h2></div>
-        <div class="faq-list reveal">
-          <details class="faq-item"><summary>Czym jest BQQQRT?</summary><p>BQQQRT to marka technologiczna rozwijająca własne aplikacje i narzędzia dla graczy i twórców.</p></details>
-          <details class="faq-item"><summary>Jakie aplikacje rozwija BQQQRT?</summary><p>BQQQRT pracuje nad launcherem Minecraft, aplikacją mobilną BQQQRT Mobile oraz narzędziem BQQQRT AI Studio do tworzenia filmów.</p></details>
-          <details class="faq-item"><summary>Czy aplikacje są darmowe?</summary><p>Model cenowy poszczególnych aplikacji nie został jeszcze określony i zostanie opublikowany przed udostępnieniem produktu.</p></details>
-          <details class="faq-item"><summary>Gdzie pobrać aplikacje?</summary><p>Udostępnione produkty będą wskazane w ich sekcjach na tej stronie oraz w oficjalnych kanałach BQQQRT. Na ten moment nie ma potwierdzonych wersji do pobrania.</p></details>
-          <details class="faq-item"><summary>Czy aplikacje są dostępne na Windows?</summary><p>Windows jest planowaną platformą dla aplikacji komputerowych, ale wsparcie każdej wersji zostanie potwierdzone dopiero po udostępnieniu i testach.</p></details>
-          <details class="faq-item"><summary>Czy BQQQRT Mobile współpracuje z komputerem?</summary><p>Połączenie telefonu z komputerem jest planowaną funkcją BQQQRT Mobile. Nie jest jeszcze przedstawiana jako dostępna funkcja.</p></details>
-          <details class="faq-item"><summary>Czy AI Studio wymaga połączenia z internetem?</summary><p>Wymagania AI Studio nie zostały jeszcze ostatecznie określone. Szczegóły pojawią się wraz z udostępnieniem aplikacji.</p></details>
-          <details class="faq-item"><summary>Gdzie zgłaszać błędy?</summary><p>Błędy i pomysły można zgłaszać społeczności BQQQRT na Discordzie. Oficjalny kanał zostanie uzupełniony o odpowiednie formularze lub instrukcje po wdrożeniu.</p></details>
-          <details class="faq-item"><summary>Gdzie znaleźć informacje o aktualizacjach?</summary><p>Aktualizacje będą publikowane w sekcji „Aktualności” oraz na oficjalnych kanałach społecznościowych BQQQRT.</p></details>
-        </div>
+
+    <section class="section" id="spolecznosc">
+      <div class="container community-card reveal">
+        <div><span class="kicker">Społeczność</span><h2>Bądź częścią<br>dewelopmentu.</h2><p>Obserwuj postępy projektów, dyskutuj i zgłaszaj pomysły.</p></div>
+        <div class="button-row"><a class="button button-primary" href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">Otwórz Discord</a><a class="button" href="https://www.youtube.com/@xBart_YT" target="_blank" rel="noopener noreferrer">Otwórz YouTube</a></div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="container footer-inner">
-      <span class="copyright">Stworzone przez bart240 <span aria-hidden="true">•</span> VexroClient © 2026</span>
-      <a class="footer-link" href="https://www.youtube.com/@xBart_YT" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-        xBartYT na YouTube
-      </a>
+
   <footer id="kontakt">
-    <div class="container">
-      <div class="footer-grid">
-        <div><a class="brand" href="#start"><span class="brand-mark">BQ</span><span>BQQQRT</span></a><p class="footer-description">BQQQRT — technologia, kreatywność i aplikacje tworzone z myślą o przyszłości.</p></div>
-        <nav class="footer-nav" aria-label="Linki stopki"><a href="#start">Strona główna</a><a href="#produkty">Produkty</a><a href="#aktualnosci">Aktualności</a><a href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@xBart_YT" target="_blank" rel="noopener noreferrer">YouTube</a><a href="#kontakt">Kontakt</a><a href="#faq">Polityka prywatności</a><a href="#faq">Warunki korzystania</a></nav>
-      </div>
-      <div class="copyright">© 2026 BQQQRT. Wszelkie prawa zastrzeżone.</div>
+    <div class="container footer-grid">
+      <div><a class="brand" href="./"><img src="./assets/logo.svg" alt="" width="38" height="38"><span>BQQQRT</span></a><p>BQQQRT — aplikacje, projekty i technologia tworzone z myślą o przyszłości.</p></div>
+      <nav class="footer-links" aria-label="Linki stopki"><a href="./">Strona główna</a><a href="#aplikacje">Moje aplikacje</a><a href="#projekty">Projekty</a><a href="#aktualnosci">Aktualności</a><a href="https://dc.gg/strefa_barta" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@xBart_YT" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
     </div>
+    <div class="container copyright">© 2026 BQQQRT</div>
   </footer>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const themeButton = document.getElementById("themeToggle");
-      const themeLabel = document.getElementById("themeLabel");
-      function setTheme(theme) {
-        const selected = theme === "mint" ? "mint" : "blue";
-        if (selected === "mint") root.dataset.theme = "mint";
-        else delete root.dataset.theme;
-        themeLabel.textContent = selected === "mint" ? "Linux Mint" : "iOS Blue";
-        themeButton.setAttribute("aria-label", `Zmień motyw kolorystyczny. Aktualny: ${themeLabel.textContent}`);
-        try {
-          localStorage.setItem("vexro-theme", selected);
-        } catch (error) {
-          // Theme still works for this page view when storage is unavailable.
-        }
-      }
-      let savedTheme = "blue";
-      try {
-        savedTheme = localStorage.getItem("vexro-theme") || "blue";
-      } catch (error) {
-        savedTheme = "blue";
-      }
-      setTheme(savedTheme);
-      themeButton.addEventListener("click", () => {
-        setTheme(root.dataset.theme === "mint" ? "blue" : "mint");
-    const menuButton = document.getElementById("menuButton");
-    const navLinks = document.getElementById("navLinks");
-    menuButton.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.textContent = open ? "×" : "☰";
-    });
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.textContent = "☰";
-      });
-      const revealItems = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, currentObserver) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              currentObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealItems.forEach((item) => observer.observe(item));
-      } else {
-        revealItems.forEach((item) => item.classList.add("visible"));
-      }
-    })();
-    });
-    const revealItems = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.10 });
-      revealItems.forEach((item) => observer.observe(item));
-    } else {
-      revealItems.forEach((item) => item.classList.add("visible"));
-    }
-  </script>
+  <script src="./assets/site.js"></script>
 </body>
 </html>
