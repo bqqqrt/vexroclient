@@ -25,4 +25,33 @@
   } else {
     revealItems.forEach((item) => item.classList.add("visible"));
   }
+
+  const loginOverlay = document.getElementById("loginOverlay");
+  const openLoginButtons = document.querySelectorAll(".open-login");
+  const closeLoginButton = document.querySelector(".close-login");
+  const loginForm = document.getElementById("loginForm");
+
+  if (loginOverlay) {
+    const openLogin = () => {
+      loginOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("loginEmail")?.focus();
+    };
+    const closeLogin = () => {
+      loginOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+    openLoginButtons.forEach((button) => button.addEventListener("click", openLogin));
+    closeLoginButton?.addEventListener("click", closeLogin);
+    loginOverlay.addEventListener("click", (event) => {
+      if (event.target === loginOverlay) closeLogin();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLogin();
+    });
+    loginForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      closeLogin();
+    });
+  }
 })();

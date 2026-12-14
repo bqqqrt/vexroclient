@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="VEXRO — oficjalna strona twórcy aplikacji i projektów technologicznych. Poznaj VEXRO Launcher, VEXROAPL, VEXROAPL-PC i AutoShorts Studio.">
+  <meta name="description" content="VEXRO — ekosystem aplikacji Minecraft-inspired twórcy BQQQRT. Poznaj Launcher, VEXROAPL, AutoShorts Studio i EasySkript 2.0.">
   <title>VEXRO — Tworzę. Rozwijam. Innowacje.</title>
   <link rel="canonical" href="https://bqqqrt.github.io/vexroclient/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -20,9 +20,11 @@
         <a href="#aplikacje">Moje aplikacje</a>
         <a href="#projekty">Projekty</a>
         <a href="#aktualnosci">Aktualności</a>
+        <a href="#sklep">Sklep</a>
         <a href="#o-mnie">O mnie</a>
         <a href="#spolecznosc">Społeczność</a>
         <a href="#kontakt">Kontakt</a>
+        <button class="button open-login" type="button">Konto</button>
       </div>
     </nav>
   </header>
@@ -108,6 +110,19 @@
               <a class="text-link" href="./mobile/">Poznaj VEXROAPL-PC <span>↗</span></a>
             </div>
           </article>
+
+          <article class="app-card reveal">
+            <div class="app-preview preview-ai">
+              <div class="studio-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="studio-layout"><div class="studio-rail"></div><div class="studio-canvas"></div><div class="studio-tools"><i></i><i></i><i></i><i></i></div></div></div>
+            </div>
+            <div class="app-card-body">
+              <div class="card-meta"><span>Edytor Skript</span><span class="status planned">Planowany</span></div>
+              <h3>EasySkript 2.0</h3>
+              <p>Nowoczesny edytor i ekosystem Skript dla projektów, znajomych, forum i opinii.</p>
+              <ul><li>Edytor Skript i projekty</li><li>Znajomi, forum i opinie</li><li>Licencje i ustawienia</li></ul>
+              <a class="text-link" href="./easyskript/">Poznaj EasySkript <span>↗</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -123,6 +138,7 @@
           <article class="project-card reveal"><span class="project-number">02</span><h3>VEXROAPL</h3><p>Projekt aplikacji mobilnej współpracującej z ekosystemem VEXRO i komputerem.</p><a href="./mobile/">Zobacz projekt ↗</a></article>
           <article class="project-card reveal"><span class="project-number">03</span><h3>VEXROAPL-PC</h3><p>Projekt desktopowej części ekosystemu VEXROAPL.</p><a href="./mobile/">Zobacz projekt ↗</a></article>
           <article class="project-card reveal"><span class="project-number">04</span><h3>AutoShorts Studio</h3><p>Projekt narzędzia AI do tworzenia i przygotowywania filmów z większą automatyzacją.</p><a href="./autoshorts/">Zobacz projekt ↗</a></article>
+          <article class="project-card reveal"><span class="project-number">05</span><h3>EasySkript 2.0</h3><p>Edytor Skript z projektami, społecznością i licencjami.</p><a href="./easyskript/">Zobacz projekt ↗</a></article>
         </div>
       </div>
     </section>
@@ -131,6 +147,18 @@
       <div class="container">
         <div class="section-heading reveal"><span class="kicker">Aktualności</span><h2>Co dzieje się w VEXRO.</h2></div>
         <div class="empty-state reveal"><span class="empty-icon">N</span><div><h3>Aktualności są w przygotowaniu</h3><p>Nowe wersje, postępy i zapowiedzi pojawią się tutaj po ich opublikowaniu.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sklep">
+      <div class="container">
+        <div class="section-heading reveal"><span class="kicker">Marketplace</span><h2>Wybierz swój plan.</h2><p>Ceny i licencje pozostają konfigurowalne połączone z bezpiecznym backendem.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card reveal"><span class="card-meta">Free</span><h3>VEXRO FREE</h3><div class="price">0 PLN<small>/miesiąc</small></div><ul><li>Podstawowe narzędzia</li><li>Jeden aktywny projekt</li><li>Społeczność VEXRO</li></ul><button class="button open-login" type="button">Wybierz Free</button></article>
+          <article class="price-card featured reveal"><span class="card-meta">Pro</span><h3>VEXRO PRO</h3><div class="price">— PLN<small>/miesiąc</small></div><ul><li>Pełny dostęp do produktów</li><li>Więcej projektów i automatyzacji</li><li>Priorytetowe wsparcie</li></ul><button class="button button-primary open-login" type="button">Wybierz Pro</button></article>
+          <article class="price-card reveal"><span class="card-meta">Premium</span><h3>VEXRO PREMIUM</h3><div class="price">— PLN<small>/miesiąc</small></div><ul><li>Najszerszy zestaw funkcji</li><li>Licencje zespołowe</li><li>Zaawansowane integracje</li></ul><button class="button open-login" type="button">Wybierz Premium</button></article>
+        </div>
+        <div class="account-bar reveal"><strong>KONTO VEXRO</strong><span>Jedna sesja dla wszystkich obsługiwanych produktów</span><button class="button open-login" type="button">Zaloguj się</button></div>
       </div>
     </section>
 
@@ -156,6 +184,23 @@
     </div>
     <div class="container copyright">© 2026 VEXRO</div>
   </footer>
+  <div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button class="close-login" type="button" aria-label="Zamknij">×</button>
+    <div class="login-panel">
+      <div class="login-art"><img src="./assets/logo.svg" alt="Logo VEXRO"></div>
+      <form class="login-form" id="loginForm">
+        <span class="kicker">Konto VEXRO</span>
+        <h2 id="loginTitle">Zaloguj się</h2>
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+        <label for="loginPassword">Hasło</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        <label><input type="checkbox" name="remember"> Zapamiętaj sesję</label>
+        <button class="button button-primary" type="submit">Zaloguj się</button>
+        <div class="login-actions"><a href="#kontakt">Utwórz konto</a><a href="#kontakt">Odzyskaj hasło</a></div>
+      </form>
+    </div>
+  </div>
   <script src="./assets/site.js"></script>
 </body>
 </html>
