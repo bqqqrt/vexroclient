@@ -5,7 +5,7 @@
   --raised:#292929;
   --stone:#555555;
   --white:#FFFFFF;
-  --muted:#555555;
+  --muted:#A0A0A0;
   --container:1180px;
   --pixel:"Courier New",Consolas,monospace;
 }
@@ -13,8 +13,9 @@
 *{box-sizing:border-box}
 html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;min-width:320px;background:var(--black);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{position:fixed;z-index:-2;inset:0;content:"";background-color:var(--black);background-image:linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
-body::after{position:fixed;z-index:-1;inset:0;content:"";background-image:linear-gradient(135deg,transparent 70%,rgba(255,255,255,.025) 70%,rgba(255,255,255,.025) 72%,transparent 72%),linear-gradient(45deg,transparent 75%,rgba(255,255,255,.018) 75%,rgba(255,255,255,.018) 77%,transparent 77%);background-size:64px 64px;pointer-events:none}
+body::before{position:fixed;z-index:-2;inset:0;content:"";background-color:var(--black);background-image:linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+body::after{position:fixed;z-index:-1;right:0;bottom:0;left:0;height:min(46vh,420px);content:"";background:linear-gradient(90deg,transparent 0 5%,#111111 5% 13%,transparent 13% 17%,#1B1B1B 17% 30%,transparent 30% 34%,#111111 34% 45%,transparent 45% 51%,#1B1B1B 51% 66%,transparent 66% 70%,#111111 70% 81%,transparent 81% 85%,#1B1B1B 85% 100%) 0 100%/100% 100% no-repeat,linear-gradient(90deg,#292929 0 50%,#1B1B1B 50% 100%) 0 0/32px 32px,linear-gradient(#1B1B1B 0 50%,#111111 50% 100%) 0 0/32px 32px;clip-path:polygon(0 40%,8% 40%,8% 28%,18% 28%,18% 38%,27% 38%,27% 22%,39% 22%,39% 36%,48% 36%,48% 18%,61% 18%,61% 34%,72% 34%,72% 25%,83% 25%,83% 42%,91% 42%,91% 30%,100% 30%,100% 100%,0 100%);opacity:.5;pointer-events:none;animation:terrain-drift 28s steps(8,end) infinite alternate}
+@keyframes terrain-drift{from{background-position:0 100%,0 0,0 0}to{background-position:12px 100%,32px 0,0 32px}}
 a{color:inherit;text-decoration:none}
 button,input,textarea,select,summary{font:inherit}
 img,svg{max-width:100%}
@@ -35,7 +36,9 @@ img,svg{max-width:100%}
 .menu-button[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
 
 .hero{position:relative;min-height:760px;display:grid;align-items:center;padding:126px 0 70px;overflow:hidden}
-.hero::before{position:absolute;z-index:-1;right:-100px;bottom:-80px;width:min(650px,60vw);height:420px;content:"";background:linear-gradient(90deg,var(--raised) 25%,transparent 25%) 0 0/64px 64px,linear-gradient(var(--panel) 25%,transparent 25%) 0 0/64px 64px;opacity:.7;clip-path:polygon(0 45%,12% 45%,12% 31%,24% 31%,24% 18%,38% 18%,38% 31%,52% 31%,52% 45%,64% 45%,64% 31%,78% 31%,78% 18%,100% 18%,100% 100%,0 100%)}
+.hero::before{position:absolute;z-index:-1;right:-100px;bottom:-80px;width:min(650px,60vw);height:420px;content:"";background:linear-gradient(90deg,var(--raised) 50%,var(--panel) 50%) 0 0/32px 32px;opacity:.8;clip-path:polygon(0 45%,8% 45%,8% 30%,18% 30%,18% 40%,27% 40%,27% 22%,39% 22%,39% 36%,50% 36%,50% 16%,62% 16%,62% 34%,73% 34%,73% 26%,84% 26%,84% 42%,92% 42%,92% 30%,100% 30%,100% 100%,0 100%)}
+.hero::after{position:absolute;z-index:-1;top:18%;right:9%;width:42px;height:42px;content:"";background:var(--raised);box-shadow:62px 14px 0 -7px var(--stone),136px -17px 0 -12px var(--raised),204px 28px 0 -9px var(--stone);opacity:.5;animation:cloud-drift 32s steps(12,end) infinite alternate}
+@keyframes cloud-drift{to{transform:translateX(-80px)}}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px}
 .eyebrow,.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-family:var(--pixel);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow::before{width:10px;height:10px;content:"";background:var(--white);box-shadow:3px 3px 0 var(--stone)}
